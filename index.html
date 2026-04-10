@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Apostila de Discipulado - Preparação para o Batismo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary-blue: #1E3A8A;
+            --secondary-blue: #1E40AF;
+            --light-blue: #3B82F6;
+            --light-gray: #F3F4F6;
+            --medium-gray: #D1D5DB;
+            --dark-gray: #374151;
+            --white: #FFFFFF;
+            --red: #DC2626;
+            --green: #10B981;
+            --purple: #8B5CF6;
+            --orange: #F59E0B;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            background-color: #F9FAFB;
+            color: var(--dark-gray);
+            line-height: 1.5;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            padding: 16px 0;
+            box-shadow: var(--shadow-lg);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .logo h1 {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .logo-subtitle {
+            font-size: 0.75rem;
+            opacity: 0.9;
+            text-align: center;
+        }
+
+        .controls {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+        }
+
+        .btn-primary {
+            background-color: var(--light-blue);
+            color: white;
+        }
+
+        .btn-primary:hover, .btn-primary:active {
+            background-color: var(--secondary-blue);
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            background-color: var(--white);
+            color: var(--primary-blue);
+            border: 1px solid var(--primary-blue);
+        }
+
+        .btn-success {
+            background-color: var(--green);
+            color: white;
+        }
+
+        /* Layout Principal */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        @media (min-width: 992px) {
+            .main-content {
+                flex-direction: row;
+            }
+            .apostila-preview {
+                flex: 2;
+            }
+            .sidebar {
+                flex: 1;
+            }
+        }
+
+        .apostila-preview {
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            padding: 20px;
+            overflow-x: auto;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Cards */
+        .card {
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            padding: 20px;
+        }
+
+        .card-title {
+            color: var(--primary-blue);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid var(--light-gray);
+            padding-bottom: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--dark-gray);
+            font-size: 0.9rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--medium-gray);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--light-blue);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        /* Estilos da Apostila */
+        .page {
+            margin-bottom: 30px;
+        }
+
+        .page-title {
+            color: var(--primary-blue);
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--light-blue);
+        }
+
+        .verse-container {
+            background: linear-gradient(135deg, var(--light-gray), #E5E7EB);
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            border-left: 4px solid var(--light-blue);
+        }
+
+        .verse-reference {
+            font-weight: 700;
+            color: var(--secondary-blue);
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .verse-text {
+            font-style: italic;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .question {
+            margin-bottom: 24px;
+            background: var(--white);
+            border-radius: 12px;
+            padding: 12px;
+            border: 1px solid var(--medium-gray);
+        }
+
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--dark-gray);
+            font-size: 0.95rem;
+        }
+
+        .answer-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--medium-gray);
+            border-radius: 12px;
+            font-size: 0.9rem;
+            min-height: 80px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .answer-input:focus {
+            outline: none;
+            border-color: var(--light-blue);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        /* Progresso */
+        .progress-card {
+            background: linear-gradient(135deg, var(--light-blue), var(--secondary-blue));
+            color: white;
+        }
+
+        .progress-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 16px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            opacity: 0.9;
+        }
+
+        .progress-bar-custom {
+            height: 8px;
+            background-color: rgba(255,255,255,0.3);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 16px;
+        }
+
+        .progress-fill-custom {
+            height: 100%;
+            background-color: white;
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 4px;
+        }
+
+        /* Info List */
+        .info-list {
+            list-style: none;
+        }
+
+        .info-list li {
+            margin-bottom: 12px;
+            padding-left: 28px;
+            position: relative;
+            font-size: 0.85rem;
+        }
+
+        .info-list li i {
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--light-blue);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 24px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 350px;
+            text-align: center;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            color: var(--primary-blue);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark-gray);
+        }
+
+        .progress-bar-modal {
+            height: 8px;
+            background-color: var(--light-gray);
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill-modal {
+            height: 100%;
+            background: linear-gradient(90deg, var(--light-blue), var(--green));
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: var(--dark-gray);
+            border-top: 1px solid var(--medium-gray);
+            font-size: 0.8rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .container {
+                padding: 8px;
+            }
+            .apostila-preview {
+                padding: 16px;
+            }
+            .btn {
+                padding: 8px 14px;
+                font-size: 0.8rem;
+            }
+            .page-title {
+                font-size: 1.1rem;
+            }
+            .question-text {
+                font-size: 0.85rem;
+            }
+        }
+
+        @media print {
+            .sidebar, .controls, footer, header {
+                display: none !important;
+            }
+            .apostila-preview {
+                box-shadow: none;
+                padding: 0;
+            }
+            .answer-input {
+                border: none;
+                border-bottom: 1px solid #ccc;
+                min-height: 50px;
+            }
+        }
+
+        /* Animação de loading */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .loading {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-water"></i>
+                    <div>
+                        <h1>Apostila de Discipulado</h1>
+                        <div class="logo-subtitle">Preparação para o Batismo - Assembleia de Deus de Sobradinho</div>
+                    </div>
+                </div>
+                <div class="controls">
+                    <button class="btn btn-primary" id="btnGerarPDF"><i class="fas fa-file-pdf"></i> PDF</button>
+                    <button class="btn btn-secondary" id="btnImprimir"><i class="fas fa-print"></i> Imprimir</button>
+                    <button class="btn btn-success" id="btnSalvarLocal"><i class="fas fa-save"></i> Salvar</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <div class="apostila-preview" id="apostilaPreview"></div>
+            
+            <div class="sidebar">
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-user-edit"></i> Dados Pessoais</h2>
+                    <div class="form-group">
+                        <label class="form-label">Nome do(a) Aluno(a)</label>
+                        <input type="text" id="nomeAluno" class="form-input" placeholder="Digite seu nome completo">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Data</label>
+                        <input type="date" id="dataAtual" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Nome do Discipulador</label>
+                        <input type="text" id="nomeDiscipulador" class="form-input" placeholder="Nome do discipulador">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Data Prevista para Batismo</label>
+                        <input type="date" id="dataBatismo" class="form-input">
+                    </div>
+                    <button class="btn btn-primary" id="btnAplicarDados" style="width: 100%;"><i class="fas fa-sync-alt"></i> Aplicar</button>
+                </div>
+
+                <div class="card progress-card">
+                    <h2 class="card-title" style="color:white; border-bottom-color: rgba(255,255,255,0.3);"><i class="fas fa-chart-line"></i> Seu Progresso</h2>
+                    <div class="progress-stats">
+                        <div class="stat">
+                            <div class="stat-number" id="totalRespostas">0</div>
+                            <div class="stat-label">Respostas</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number" id="totalPerguntas">0</div>
+                            <div class="stat-label">Perguntas</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number" id="percentual">0%</div>
+                            <div class="stat-label">Completo</div>
+                        </div>
+                    </div>
+                    <div class="progress-bar-custom">
+                        <div class="progress-fill-custom" id="progressFillCustom"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-info-circle"></i> Instruções</h2>
+                    <ul class="info-list">
+                        <li><i class="fas fa-check-circle"></i> Preencha seus dados pessoais</li>
+                        <li><i class="fas fa-check-circle"></i> Responda todas as perguntas com sinceridade</li>
+                        <li><i class="fas fa-check-circle"></i> Clique em "Salvar" para guardar seu progresso</li>
+                        <li><i class="fas fa-check-circle"></i> Use "PDF" para gerar um arquivo completo</li>
+                        <li><i class="fas fa-check-circle"></i> Complete as 20 lições para concluir o discipulado</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="progressModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Gerando PDF</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="progress-bar-modal">
+                <div class="progress-fill-modal" id="progressFillModal"></div>
+            </div>
+            <p id="progressText">Preparando documento...</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2024 Assembleia de Deus de Sobradinho - Apostila de Preparação para o Batismo</p>
+        <p>20 Lições de Discipulado | Baseado nos ensinamentos bíblicos</p>
+    </footer>
+
+    <script>
+        // ==================== DADOS COMPLETOS ====================
+        
+        const versiculosBatismo = [
+            { referencia: "Mateus 3:13-17", texto: "Então Jesus veio da Galileia ao Jordão para ser batizado por João. João, porém, quis impedi-lo, dizendo: 'Eu preciso ser batizado por ti, e tu vens a mim?' Jesus respondeu: 'Deixe assim por enquanto; convém que assim façamos para cumprir toda a justiça'. Então João concordou. Assim que Jesus foi batizado, saiu da água. Naquele momento, o céu se abriu, e ele viu o Espírito de Deus descendo como pomba e pousando sobre ele. Então uma voz dos céus disse: 'Este é o meu Filho amado, de quem me agrado.'" },
+            { referencia: "Mateus 28:19-20", texto: "Portanto, vão e façam discípulos de todas as nações, batizando-os em nome do Pai e do Filho e do Espírito Santo, ensinando-os a obedecer a tudo o que eu lhes ordenei. E eu estarei sempre com vocês, até o fim dos tempos." },
+            { referencia: "Marcos 16:15-16", texto: "E disse-lhes: 'Vão pelo mundo todo e preguem o evangelho a todas as pessoas. Quem crer e for batizado será salvo, mas quem não crer será condenado.'" },
+            { referencia: "Atos 2:37-41", texto: "Quando ouviram isso, ficaram profundamente comovidos e perguntaram a Pedro e aos outros apóstolos: 'Irmãos, que devemos fazer?' Pedro respondeu: 'Arrependam-se, e cada um de vocês seja batizado em nome de Jesus Cristo para perdão dos seus pecados, e receberão o dom do Espírito Santo.'" },
+            { referencia: "Atos 8:35-39", texto: "Então Filipe, começando com aquela passagem da Escritura, anunciou-lhe as boas-novas de Jesus. Prosseguindo pelo caminho, chegaram a um lugar onde havia água. O eunuco disse: 'Aqui há água. Que impede que eu seja batizado?'" },
+            { referencia: "Atos 22:16", texto: "E agora, por que você está esperando? Levante-se, seja batizado e lave os seus pecados, invocando o nome dele." },
+            { referencia: "Romanos 6:3-4", texto: "Ou vocês não sabem que todos nós, que fomos batizados em Cristo Jesus, fomos batizados na sua morte? Fomos, pois, sepultados com ele na morte pelo batismo; para que, como Cristo foi ressuscitado dentre os mortos pela glória do Pai, assim também andemos nós em novidade de vida." },
+            { referencia: "Gálatas 3:26-27", texto: "Todos vocês são filhos de Deus mediante a fé em Cristo Jesus, pois todos vocês que foram batizados em Cristo, de Cristo se revestiram." },
+            { referencia: "Colossenses 2:12", texto: "Tendo sido sepultados com ele no batismo, no qual também foram ressuscitados mediante a fé no poder de Deus que o ressuscitou dentre os mortos." },
+            { referencia: "1 Pedro 3:20-21", texto: "Isso é uma figura que representa o batismo que agora salva vocês também, não sendo a remoção da sujeira do corpo, mas a promessa de uma boa consciência para com Deus." },
+            { referencia: "Efésios 4:4-6", texto: "Há um só corpo e um só Espírito, assim como a esperança para a qual vocês foram chamados é uma só; um só Senhor, uma só fé, um só batismo; um só Deus e Pai de todos." }
+        ];
+
+        // 20 Lições completas
+        const licoes = [
+            { titulo: "LIÇÃO 1: O QUE É O BATISMO?", descricao: "O batismo é uma ordenança deixada por Jesus Cristo. Ele simboliza o arrependimento dos pecados, a morte da velha vida e o nascimento para uma nova vida em Cristo Jesus.", versiculo: { referencia: "Romanos 6:3-4", texto: "Ou vocês não sabem que todos nós, que fomos batizados em Cristo Jesus, fomos batizados na sua morte? Fomos, pois, sepultados com ele na morte pelo batismo; para que, como Cristo foi ressuscitado dentre os mortos pela glória do Pai, assim também andemos nós em novidade de vida." }, perguntas: ["O que o batismo representa para você pessoalmente?", "Por que Jesus foi batizado por João Batista?", "O batismo salva ou é um ato de obediência?", "Qual versículo sobre batismo mais falou ao seu coração?", "Como o batismo se relaciona com o arrependimento?", "O que significa 'andar em novidade de vida' após o batismo?"] },
+            { titulo: "LIÇÃO 2: O SIGNIFICADO ESPIRITUAL DO BATISMO", descricao: "O batismo nas águas não é apenas um ritual exterior, mas possui um profundo significado espiritual que reflete nossa união com Cristo em Sua morte e ressurreição.", versiculo: { referencia: "Colossenses 2:12", texto: "Tendo sido sepultados com ele no batismo, no qual também foram ressuscitados mediante a fé no poder de Deus que o ressuscitou dentre os mortos." }, perguntas: ["Explique como o batismo simboliza morte e ressurreição.", "Qual a relação entre batismo e perdão de pecados?", "Como o batismo demonstra publicamente sua fé?", "O que significa 'nascer da água' (João 3:5)?", "Por que o batismo é feito em nome do Pai, do Filho e do Espírito Santo?", "Como você se prepara espiritualmente para o batismo?"] },
+            { titulo: "LIÇÃO 3: REQUISITOS PARA O BATISMO", descricao: "Antes de ser batizado, é importante entender os requisitos bíblicos para este ato de obediência e compromisso com Cristo.", versiculo: { referencia: "Atos 2:38", texto: "Pedro respondeu: Arrependam-se, e cada um de vocês seja batizado em nome de Jesus Cristo para perdão dos seus pecados, e receberão o dom do Espírito Santo." }, perguntas: ["Você já creu em Jesus como seu Salvador pessoal?", "O que significa arrependimento para você?", "Por que a confissão pública é importante?", "Você compreende plenamente o significado do batismo?", "O batismo é um ato de obediência?", "Quais mudanças você espera em sua vida após o batismo?"] },
+            { titulo: "LIÇÃO 4: VIDA APÓS O BATISMO", descricao: "O batismo não é um fim, mas um começo. Após o batismo, inicia-se uma nova etapa na caminhada cristã.", versiculo: { referencia: "Gálatas 3:27", texto: "Pois todos vocês, que foram batizados em Cristo, de Cristo se revestiram." }, perguntas: ["Como você planeja 'andar em novidade de vida'?", "Qual será sua participação na vida da igreja?", "Como você pretende crescer espiritualmente?", "De que formas você pode testemunhar de Cristo?", "O que significa viver em santificação?", "Qual a importância da Santa Ceia após o batismo?"] },
+            { titulo: "LIÇÃO 5: O BATISMO E O ESPÍRITO SANTO", descricao: "O batismo nas águas está intimamente ligado à obra do Espírito Santo na vida do crente.", versiculo: { referencia: "Atos 1:4-5", texto: "Pois João batizou com água, mas dentro de poucos dias vocês serão batizados com o Espírito Santo." }, perguntas: ["Qual a diferença entre o batismo nas águas e no Espírito?", "O que aconteceu no dia de Pentecostes?", "Como receber o batismo no Espírito Santo?", "Quais os frutos do Espírito Santo?", "O que significa ser cheio do Espírito Santo?", "Como o Espírito Santo nos ajuda na vida cristã?"] },
+            { titulo: "LIÇÃO 6: IDENTIFICAÇÃO COM CRISTO", descricao: "O batismo nos identifica publicamente com a morte e ressurreição de Cristo.", versiculo: { referencia: "Romanos 6:5", texto: "Se assim fomos unidos a ele na semelhança da sua morte, certamente o seremos também na semelhança da sua ressurreição." }, perguntas: ["O que significa estar unido a Cristo na morte?", "Como a ressurreição impacta sua vida?", "Como o batismo fortalece sua identidade cristã?", "Como responder sobre sua fé?", "O que significa 'morrer para o pecado'?", "Como viver para glorificar a Deus?"] },
+            { titulo: "LIÇÃO 7: TESTEMUNHO E EVANGELISMO", descricao: "Todo cristão batizado é chamado para ser testemunha de Cristo.", versiculo: { referencia: "Atos 1:8", texto: "Mas receberão poder quando o Espírito Santo descer sobre vocês, e serão minhas testemunhas." }, perguntas: ["Como ser testemunha em sua família?", "Como evangelizar amigos e colegas?", "O que significa 'fazer discípulos'?", "Como preparar alguém para o batismo?", "Qual a importância do testemunho pessoal?", "Como superar o medo de falar de Jesus?"] },
+            { titulo: "LIÇÃO 8: A IGREJA E O BATISMO", descricao: "O batismo é a porta de entrada para a membresia da igreja local.", versiculo: { referencia: "1 Coríntios 12:13", texto: "Pois em um só Espírito, todos nós fomos batizados em um corpo." }, perguntas: ["Qual a importância de pertencer a uma igreja?", "Como contribuir com seus dons?", "Quais os deveres de um membro?", "Por que a comunhão é importante?", "Como escolher uma igreja?", "Diferença entre membro e frequentador?"] },
+            { titulo: "LIÇÃO 9: SANTIFICAÇÃO E VIDA CRISTÃ", descricao: "A vida cristã é uma jornada contínua de santificação.", versiculo: { referencia: "1 Pedro 1:15-16", texto: "Sejam santos em tudo o que fizerem, como também é santo aquele que os chamou." }, perguntas: ["O que significa ser santo hoje?", "Quais práticas abandonar após o batismo?", "Como desenvolver vida de oração?", "Qual a importância da leitura da Bíblia?", "Como vencer as tentações?", "O que fazer quando pecar?"] },
+            { titulo: "LIÇÃO 10: A CEIA DO SENHOR", descricao: "A Ceia do Senhor celebra o sacrifício de Cristo e renova nossa aliança com Ele.", versiculo: { referencia: "1 Coríntios 11:23-26", texto: "Isto é o meu corpo, que é dado por vocês; façam isto em memória de mim." }, perguntas: ["Significado dos elementos da Ceia?", "Por que apenas batizados participam?", "O que significa 'examinar a si mesmo'?", "Com que frequência celebrar?", "Como se preparar espiritualmente?", "Diferença da Ceia do Senhor?"] },
+            { titulo: "LIÇÃO 11: ORAÇÃO E COMUNHÃO COM DEUS", descricao: "A oração é o meio pelo qual nos comunicamos com Deus e fortalecemos nossa fé.", versiculo: { referencia: "Filipenses 4:6-7", texto: "Não andem ansiosos por coisa alguma, mas em tudo, pela oração e súplicas, com ação de graças, apresentem seus pedidos a Deus." }, perguntas: ["Como é sua experiência com a oração?", "Qual a importância da oração diária?", "O que significa 'orar sem cessar'?", "Como Deus responde às orações?", "Qual a relação entre jejum e oração?", "Como interceder por outras pessoas?"] },
+            { titulo: "LIÇÃO 12: LEITURA E ESTUDO DA BÍBLIA", descricao: "A Bíblia é a Palavra de Deus e nosso manual de fé e prática.", versiculo: { referencia: "2 Timóteo 3:16-17", texto: "Toda a Escritura é inspirada por Deus e útil para o ensino, para a repreensão, para a correção e para a instrução na justiça." }, perguntas: ["Com que frequência você lê a Bíblia?", "Qual seu livro favorito da Bíblia?", "Como aplicar os ensinamentos bíblicos?", "O que significa meditar na Palavra?", "Como estudar a Bíblia de forma eficaz?", "Qual versículo tem te impactado mais?"] },
+            { titulo: "LIÇÃO 13: PERDÃO E RECONCILIAÇÃO", descricao: "O perdão é essencial na vida cristã, assim como fomos perdoados por Deus.", versiculo: { referencia: "Efésios 4:31-32", texto: "Livrem-se de toda amargura, indignação e ira, gritos e calúnia, bem como de toda maldade. Sejam bondosos e compassivos uns para com os outros, perdoando-se mutuamente, assim como Deus os perdoou em Cristo." }, perguntas: ["O que significa perdoar de coração?", "Como perdoar alguém que te magoou?", "Qual a relação entre perdão e cura interior?", "Como pedir perdão quando erramos?", "O que fazer se a pessoa não aceita o perdão?", "Como o perdão de Deus nos transforma?"] },
+            { titulo: "LIÇÃO 14: AMOR AO PRÓXIMO", descricao: "O amor é o maior mandamento e a marca do verdadeiro cristão.", versiculo: { referencia: "1 João 4:7-8", texto: "Amados, amemo-nos uns aos outros, pois o amor procede de Deus. Aquele que ama é nascido de Deus e conhece a Deus." }, perguntas: ["Como demonstrar amor ao próximo no dia a dia?", "Qual a diferença entre amor e sentimento?", "Como amar quem não nos ama?", "O que significa 'amar o inimigo'?", "Como o amor se manifesta na prática?", "Qual a relação entre amor e ação social?"] },
+            { titulo: "LIÇÃO 15: ADMINISTRAÇÃO E MAIORDOMIA", descricao: "Somos administradores dos bens que Deus nos confiou.", versiculo: { referencia: "Malaquias 3:10", texto: "Tragam o dízimo todo ao depósito do templo, para que haja alimento em minha casa." }, perguntas: ["O que significa ser mordomo de Deus?", "Qual a importância do dízimo e ofertas?", "Como administrar bem os recursos?", "O que a Bíblia diz sobre prosperidade?", "Como evitar o amor ao dinheiro?", "Qual a relação entre fé e finanças?"] },
+            { titulo: "LIÇÃO 16: FAMÍLIA E CASAMENTO SEGUNDO DEUS", descricao: "A família é instituição divina e deve ser protegida e valorizada.", versiculo: { referencia: "Efésios 5:22-25", texto: "Esposas, sujeitem-se a seus próprios maridos, como ao Senhor. Maridos, amem suas esposas, assim como Cristo amou a igreja." }, perguntas: ["Qual o propósito da família segundo a Bíblia?", "Como ser um bom pai/mãe/filho?", "Qual o papel do homem e da mulher?", "Como lidar com conflitos familiares?", "O que a Bíblia diz sobre divórcio?", "Como criar filhos nos caminhos do Senhor?"] },
+            { titulo: "LIÇÃO 17: TRABALHO E VOCAÇÃO", descricao: "O trabalho é uma dádiva de Deus e deve ser realizado para Sua glória.", versiculo: { referencia: "Colossenses 3:23-24", texto: "Tudo o que fizerem, façam de todo o coração, como para o Senhor, e não para os homens." }, perguntas: ["Como glorificar a Deus no trabalho?", "Qual a importância da vocação?", "Como lidar com o desemprego?", "O que significa trabalhar como para o Senhor?", "Como ser testemunha no ambiente de trabalho?", "Qual a relação entre trabalho e propósito de vida?"] },
+            { titulo: "LIÇÃO 18: LIDERANÇA CRISTÃ", descricao: "O verdadeiro líder cristão serve como Jesus serviu.", versiculo: { referencia: "Mateus 20:26-28", texto: "Quem quiser tornar-se importante entre vocês deverá ser servo." }, perguntas: ["Qual a diferença entre líder e chefe?", "Como Jesus exemplificou a liderança?", "Quais características de um líder cristão?", "Como desenvolver habilidades de liderança?", "O que significa liderar servindo?", "Como lidar com autoridade?"] },
+            { titulo: "LIÇÃO 19: ESPERANÇA E SEGUNDA VINDA", descricao: "Temos a esperança da volta de Cristo e da vida eterna.", versiculo: { referencia: "João 14:1-3", texto: "Vou preparar lugar para vocês. E se eu for e preparar lugar, virei outra vez e os levarei para mim." }, perguntas: ["O que a Bíblia diz sobre o fim dos tempos?", "Como se preparar para a volta de Jesus?", "O que acontece após a morte?", "Qual a esperança do cristão?", "Como viver em vigilância?", "O que significa 'arrebatamento da igreja'?"] },
+            { titulo: "LIÇÃO 20: MISSÕES E PROPÓSITO", descricao: "Cada cristão tem um propósito e deve cumprir a Grande Comissão.", versiculo: { referencia: "Mateus 28:19-20", texto: "Portanto, vão e façam discípulos de todas as nações, batizando-os em nome do Pai, do Filho e do Espírito Santo." }, perguntas: ["Qual seu propósito de vida?", "Como descobrir seu chamado?", "O que significa ser missionário?", "Como apoiar missões?", "Qual seu papel na Grande Comissão?", "Como deixar um legado espiritual?"] }
+        ];
+
+        const declaracoes = [
+            "Creio que Jesus Cristo é o Filho de Deus e meu Salvador pessoal;",
+            "Arrependo-me dos meus pecados e decido viver uma nova vida em Cristo;",
+            "Compreendo o significado bíblico do batismo nas águas;",
+            "Desejo ser batizado(a) como ato de obediência e testemunho público;",
+            "Comprometo-me a viver conforme os ensinos de Jesus Cristo;",
+            "Desejo participar ativamente da vida da igreja;",
+            "Comprometo-me a ler a Bíblia diariamente e a orar;",
+            "Desejo receber o batismo no Espírito Santo;",
+            "Comprometo-me a ser testemunha de Cristo onde estiver;",
+            "Desejo crescer espiritualmente e fazer discípulos;",
+            "Comprometo-me a amar ao próximo como a mim mesmo;",
+            "Desejo contribuir com dízimos e ofertas para a obra de Deus;",
+            "Comprometo-me a perdoar aqueles que me ofenderem;",
+            "Desejo viver em santidade e pureza diante de Deus;",
+            "Comprometo-me a compartilhar o evangelho com outras pessoas."
+        ];
+
+        // Estado da aplicação
+        let estado = {
+            nomeAluno: "",
+            dataAtual: "",
+            nomeDiscipulador: "",
+            dataBatismo: "",
+            respostas: {}
+        };
+
+        let totalPerguntas = 0;
+
+        // Calcular total de perguntas
+        licoes.forEach(licao => {
+            totalPerguntas += licao.perguntas.length;
+        });
+        document.getElementById('totalPerguntas').innerText = totalPerguntas;
+
+        function atualizarProgresso() {
+            const respondidas = Object.keys(estado.respostas).filter(key => {
+                const valor = estado.respostas[key];
+                return valor && valor.trim().length > 0;
+            }).length;
+            const percentual = Math.round((respondidas / totalPerguntas) * 100);
+            document.getElementById('totalRespostas').innerText = respondidas;
+            document.getElementById('percentual').innerText = percentual + '%';
+            document.getElementById('progressFillCustom').style.width = percentual + '%';
+        }
+
+        function inicializar() {
+            document.getElementById('dataAtual').value = new Date().toISOString().split('T')[0];
+            carregarEstadoSalvo();
+            renderizarApostila();
+            configurarEventos();
+            atualizarProgresso();
+        }
+
+        function configurarEventos() {
+            document.getElementById('btnAplicarDados').onclick = aplicarDados;
+            document.getElementById('btnSalvarLocal').onclick = salvarLocalmente;
+            document.getElementById('btnGerarPDF').onclick = gerarPDF;
+            document.getElementById('btnImprimir').onclick = () => window.print();
+            document.getElementById('closeModal').onclick = () => document.getElementById('progressModal').style.display = 'none';
+        }
+
+        function aplicarDados() {
+            estado.nomeAluno = document.getElementById('nomeAluno').value;
+            estado.nomeDiscipulador = document.getElementById('nomeDiscipulador').value;
+            const dataInput = document.getElementById('dataAtual').value;
+            if (dataInput) estado.dataAtual = new Date(dataInput).toLocaleDateString('pt-BR');
+            const dataBatismoInput = document.getElementById('dataBatismo').value;
+            if (dataBatismoInput) estado.dataBatismo = new Date(dataBatismoInput).toLocaleDateString('pt-BR');
+            renderizarApostila();
+            atualizarProgresso();
+            mostrarToast('Dados aplicados com sucesso!');
+        }
+
+        function mostrarToast(mensagem) {
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: var(--primary-blue);
+                color: white;
+                padding: 12px 24px;
+                border-radius: 50px;
+                font-size: 0.9rem;
+                z-index: 1000;
+                animation: fadeInOut 2s ease;
+            `;
+            toast.innerText = mensagem;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 2000);
+        }
+
+        function salvarLocalmente() {
+            document.querySelectorAll('.answer-input').forEach(input => {
+                estado.respostas[input.id] = input.value;
+            });
+            localStorage.setItem('apostilaBatismoCompleta', JSON.stringify(estado));
+            atualizarProgresso();
+            mostrarToast('Respostas salvas!');
+        }
+
+        function carregarEstadoSalvo() {
+            const salvo = localStorage.getItem('apostilaBatismoCompleta');
+            if (salvo) {
+                const carregado = JSON.parse(salvo);
+                estado = { ...estado, ...carregado };
+                document.getElementById('nomeAluno').value = estado.nomeAluno || '';
+                document.getElementById('nomeDiscipulador').value = estado.nomeDiscipulador || '';
+            }
+        }
+
+        function renderizarApostila() {
+            const preview = document.getElementById('apostilaPreview');
+            let html = `
+                <div class="page" style="text-align:center;">
+                    <div class="preview-header">
+                        <h2 style="color:#1E3A8A;">ASSEMBLEIA DE DEUS DE SOBRADINHO</h2>
+                        <p style="font-size:1.2rem;">APOSTILA DE DISCIPULADO</p>
+                        <h3 style="color:#1E3A8A;">PREPARAÇÃO PARA O BATISMO</h3>
+                    </div>
+                    <div style="margin:30px 0;">
+                        <div class="verse-container" style="max-width:500px;margin:0 auto;">
+                            <div class="verse-reference">📖 VERSÍCULO-CHAVE: Mateus 28:19-20</div>
+                            <div class="verse-text">"Portanto, vão e façam discípulos de todas as nações, batizando-os em nome do Pai e do Filho e do Espírito Santo"</div>
+                        </div>
+                    </div>
+                    <div style="margin-top:40px;text-align:left;">
+                        <div><strong>👤 Aluno(a):</strong></div>
+                        <div style="border-bottom:2px solid #1E3A8A;margin:8px 0 20px;padding:4px 0;">${estado.nomeAluno || "________________________________________"}</div>
+                        <div><strong>📅 Data:</strong></div>
+                        <div style="border-bottom:2px solid #1E3A8A;margin:8px 0 20px;padding:4px 0;">${estado.dataAtual || "___________________"}</div>
+                    </div>
+                </div>
+                <div class="page">
+                    <h2 class="page-title">📖 VERSÍCULOS BÍBLICOS SOBRE O BATISMO</h2>`;
+            
+            versiculosBatismo.forEach((v, i) => {
+                html += `<div class="verse-container">
+                    <div class="verse-reference">${v.referencia}</div>
+                    <div class="verse-text">${v.texto}</div>
+                    <textarea class="answer-input" id="versiculo_${i}" placeholder="✏️ Faça suas anotações sobre este versículo...">${estado.respostas[`versiculo_${i}`] || ''}</textarea>
+                </div>`;
+            });
+            html += `</div>`;
+            
+            licoes.forEach((licao, li) => {
+                html += `<div class="page">
+                    <h2 class="page-title">📚 ${licao.titulo}</h2>
+                    <p style="margin-bottom:16px;">${licao.descricao}</p>
+                    <div class="verse-container">
+                        <div class="verse-reference">${licao.versiculo.referencia}</div>
+                        <div class="verse-text">${licao.versiculo.texto}</div>
+                    </div>
+                    <h3 style="margin:20px 0 16px;color:#1E3A8A;">❓ QUESTIONÁRIO DA LIÇÃO ${li+1}</h3>`;
+                licao.perguntas.forEach((p, pi) => {
+                    const id = `licao_${li}_pergunta_${pi}`;
+                    html += `<div class="question">
+                        <div class="question-text">${pi+1}. ${p}</div>
+                        <textarea class="answer-input" id="${id}" placeholder="✏️ Digite sua resposta aqui...">${estado.respostas[id] || ''}</textarea>
+                    </div>`;
+                });
+                html += `</div>`;
+            });
+            
+            html += `<div class="page">
+                <h2 class="page-title">✍️ DECLARAÇÃO DE COMPROMISSO</h2>
+                <div style="margin:20px 0;"><strong>Eu,</strong></div>
+                <div style="border-bottom:2px solid #1E3A8A;margin:8px 0 20px;padding:4px 0;font-size:1.1rem;">${estado.nomeAluno || "________________________________________"}</div>
+                <div><strong>declaro que:</strong></div>
+                <div style="margin:16px 0 16px 20px;">`;
+            declaracoes.forEach(d => { html += `<p style="margin:8px 0;">✓ ${d}</p>`; });
+            html += `</div>
+                <div style="margin-top:40px;"><strong>📝 Assinatura do(a) aluno(a):</strong></div>
+                <div style="border-bottom:2px solid #DC2626;margin:8px 0 30px;min-height:30px;"></div>
+                <div><strong>📅 Data:</strong></div>
+                <div style="border-bottom:2px solid #1E3A8A;margin:8px 0 30px;">${estado.dataAtual || "___________________"}</div>
+                <div><strong>📝 Assinatura do discipulador:</strong></div>
+                <div style="border-bottom:2px solid #DC2626;margin:8px 0 30px;"></div>
+                <div><strong>👤 Nome do discipulador:</strong></div>
+                <div style="border-bottom:2px solid #1E3A8A;margin:8px 0 30px;">${estado.nomeDiscipulador || "________________________________________"}</div>
+            </div>`;
+            
+            preview.innerHTML = html;
+            
+            Object.keys(estado.respostas).forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = estado.respostas[id];
+            });
+            
+            document.querySelectorAll('.answer-input').forEach(input => {
+                input.addEventListener('input', function() {
+                    estado.respostas[this.id] = this.value;
+                    atualizarProgresso();
+                });
+            });
+        }
+
+        async function gerarPDF() {
+            const modal = document.getElementById('progressModal');
+            const progressFill = document.getElementById('progressFillModal');
+            const progressText = document.getElementById('progressText');
+            modal.style.display = 'flex';
+            progressFill.style.width = '30%';
+            progressText.textContent = 'Preparando documento...';
+            
+            try {
+                salvarLocalmente();
+                const element = document.getElementById('apostilaPreview');
+                progressFill.style.width = '60%';
+                progressText.textContent = 'Renderizando...';
+                const canvas = await html2canvas(element, { scale: 2, backgroundColor: '#FFFFFF', logging: false });
+                progressFill.style.width = '90%';
+                progressText.textContent = 'Gerando PDF...';
+                
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF('p', 'mm', 'a4');
+                const imgWidth = 210;
+                const pageHeight = 297;
+                const imgHeight = (canvas.height * imgWidth) / canvas.width;
+                let position = 0;
+                pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, position, imgWidth, imgHeight);
+                let heightLeft = imgHeight - pageHeight;
+                while (heightLeft > 0) {
+                    position = heightLeft - imgHeight;
+                    pdf.addPage();
+                    pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, position, imgWidth, imgHeight);
+                    heightLeft -= pageHeight;
+                }
+                const nomeArquivo = `Apostila_Discipulado_${estado.nomeAluno || 'Aluno'}_${new Date().toISOString().slice(0,10)}.pdf`;
+                pdf.save(nomeArquivo);
+                progressFill.style.width = '100%';
+                progressText.textContent = 'PDF gerado com sucesso!';
+                setTimeout(() => { modal.style.display = 'none'; progressFill.style.width = '0%'; }, 1500);
+            } catch (error) {
+                console.error('Erro:', error);
+                alert('Erro ao gerar PDF. Tente novamente.');
+                modal.style.display = 'none';
+            }
+        }
+
+        inicializar();
+    </script>
+</body>
+</html>
